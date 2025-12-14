@@ -51,6 +51,8 @@ class TasksReportageListCubit extends Cubit<TasksReportageListState> {
   }
 
   Future<void> scrollToDate(DateTime date) async {
+    if (state.reportages.isEmpty) return;
+
     emit(
       state.copyWith(
         scrollToDateStatus: TasksReportageScrollToDateStatus.inProgress,
