@@ -10,9 +10,20 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
+        maven { url = uri("https://maven.myket.ir") }
         google()
         mavenCentral()
         gradlePluginPortal()
+    }
+
+    // این بخش نسخه رو برای همه پلاگین‌های اندرویدی ست می‌کنه
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "com.android.application" ||
+                requested.id.id == "com.android.library") {
+                useVersion("8.7.0") // همونی که خودت ست کردی
+            }
+        }
     }
 }
 
