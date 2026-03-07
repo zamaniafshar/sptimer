@@ -96,10 +96,15 @@ class PomodoroTimerRoute extends PageRouteInfo<PomodoroTimerRouteArgs> {
   PomodoroTimerRoute({
     Key? key,
     required Task task,
+    bool isAlreadyTimerStarted = false,
     List<PageRouteInfo>? children,
   }) : super(
          PomodoroTimerRoute.name,
-         args: PomodoroTimerRouteArgs(key: key, task: task),
+         args: PomodoroTimerRouteArgs(
+           key: key,
+           task: task,
+           isAlreadyTimerStarted: isAlreadyTimerStarted,
+         ),
          initialChildren: children,
        );
 
@@ -110,33 +115,46 @@ class PomodoroTimerRoute extends PageRouteInfo<PomodoroTimerRouteArgs> {
     builder: (data) {
       final args = data.argsAs<PomodoroTimerRouteArgs>();
       return WrappedRoute(
-        child: PomodoroTimerScreen(key: args.key, task: args.task),
+        child: PomodoroTimerScreen(
+          key: args.key,
+          task: args.task,
+          isAlreadyTimerStarted: args.isAlreadyTimerStarted,
+        ),
       );
     },
   );
 }
 
 class PomodoroTimerRouteArgs {
-  const PomodoroTimerRouteArgs({this.key, required this.task});
+  const PomodoroTimerRouteArgs({
+    this.key,
+    required this.task,
+    this.isAlreadyTimerStarted = false,
+  });
 
   final Key? key;
 
   final Task task;
 
+  final bool isAlreadyTimerStarted;
+
   @override
   String toString() {
-    return 'PomodoroTimerRouteArgs{key: $key, task: $task}';
+    return 'PomodoroTimerRouteArgs{key: $key, task: $task, isAlreadyTimerStarted: $isAlreadyTimerStarted}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! PomodoroTimerRouteArgs) return false;
-    return key == other.key && task == other.task;
+    return key == other.key &&
+        task == other.task &&
+        isAlreadyTimerStarted == other.isAlreadyTimerStarted;
   }
 
   @override
-  int get hashCode => key.hashCode ^ task.hashCode;
+  int get hashCode =>
+      key.hashCode ^ task.hashCode ^ isAlreadyTimerStarted.hashCode;
 }
 
 /// generated route for

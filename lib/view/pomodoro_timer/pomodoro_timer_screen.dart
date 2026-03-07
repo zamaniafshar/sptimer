@@ -22,9 +22,11 @@ class PomodoroTimerScreen extends StatefulWidget implements AutoRouteWrapper {
   const PomodoroTimerScreen({
     Key? key,
     required this.task,
+    this.isAlreadyTimerStarted = false,
   }) : super(key: key);
 
   final Task task;
+  final bool isAlreadyTimerStarted;
 
   @override
   State<PomodoroTimerScreen> createState() => _PomodoroTimerScreenState();
@@ -44,7 +46,10 @@ class PomodoroTimerScreen extends StatefulWidget implements AutoRouteWrapper {
 class _PomodoroTimerScreenState extends State<PomodoroTimerScreen> {
   @override
   void initState() {
-    context.read<PomodoroTimerCubit>().start();
+    if (!widget.isAlreadyTimerStarted) {
+      context.read<PomodoroTimerCubit>().start();
+    }
+
     super.initState();
   }
 
