@@ -21,7 +21,7 @@ pluginManagement {
         eachPlugin {
             if (requested.id.id == "com.android.application" ||
                 requested.id.id == "com.android.library") {
-                useVersion("8.7.0") // همونی که خودت ست کردی
+                useVersion("8.7.3") // همونی که خودت ست کردی
             }
         }
     }

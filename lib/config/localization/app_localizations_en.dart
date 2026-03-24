@@ -260,4 +260,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get morningSuffix => 'AM';
+  
+  @override
+  String get finish => "Finish";
+  
+  @override
+  String get pause => "Pause";
+  
+  @override
+  String get restart => "Restart";
+  
+  @override
+  String get start => "Start";
+  
+  @override
+  String get longBreakNotificationTitle => "Take A Long Break";
+  
+  @override
+  String get shortBreakNotificationTitle => "Take A Short Break";
+  
+  @override
+  String get workNotificationTitle => "Stay Focused";
+  
+  @override
+  String get remainingDuration => "Remaining Time";
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_neumorphic_plus/flutter_neumorphic.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:sptimer/data/enums/pomodoro_status.dart';
 import 'package:sptimer/data/enums/timer_status.dart';
@@ -11,8 +12,8 @@ final class PomodoroTimerCubit extends StreamableCubit<PomodoroTimerState> {
   PomodoroTimerCubit({
     required PomodoroTimerService timer,
     required Task task,
-  })  : _timer = timer,
-        super(PomodoroTimerState.initial(task: task)) {
+  }) : _timer = timer,
+       super(PomodoroTimerState.initial(task: task)) {
     forEach(
       _timer.stateStream,
       onData: (timerState) {
@@ -37,7 +38,13 @@ final class PomodoroTimerCubit extends StreamableCubit<PomodoroTimerState> {
   }
 
   Future<void> start() async {
-    await _timer.start(state.task);
+    _timer.start(state.task);
+    await Future.delayed(Durations.medium3);
+    emit(
+      state.copyWith(
+        timerStatus: TimerStatus.started,
+      ),
+    );
   }
 
   void pause() {

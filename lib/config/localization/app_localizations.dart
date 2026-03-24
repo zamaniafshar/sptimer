@@ -113,6 +113,16 @@ abstract class AppLocalizations {
   String get calendarScreenError;
   String get afternoonSuffix;
   String get morningSuffix;
+
+  String get start;
+  String get pause;
+  String get restart;
+  String get finish;
+
+  String get workNotificationTitle;
+  String get shortBreakNotificationTitle;
+  String get longBreakNotificationTitle;
+  String get remainingDuration;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:complete_timer/complete_timer.dart';
+import 'package:sptimer/common/id_generator.dart';
 import 'package:sptimer/data/repositories/tasks_reportage_repository.dart';
 import 'package:sptimer/data/enums/pomodoro_status.dart';
 import 'package:sptimer/data/enums/task_status.dart';
@@ -19,6 +20,7 @@ final class PomodoroTimer {
     Duration timerTickDuration = const Duration(seconds: 1),
   }) : _soundPlayer = soundPlayer,
        _tasksReportageDatabase = tasksReportageDatabase {
+    _timerTickDuration = timerTickDuration;
     _timer = CompleteTimer(
       duration: timerTickDuration,
       callback: _onTick,
@@ -31,6 +33,7 @@ final class PomodoroTimer {
 
   final PomodoroSoundPlayer _soundPlayer;
   final TasksReportageRepository _tasksReportageDatabase;
+  late final Duration _timerTickDuration;
 
   final _streamController = StreamController<PomodoroTimerState>.broadcast();
 
@@ -84,10 +87,10 @@ final class PomodoroTimer {
     _timer.start();
   }
 
-  void finish() {
+  Future<void> finish() async {
     if (_state.timerStatus.isFinished) return;
 
-    _saveTaskReport(isCompleted: false);
+    await _saveTaskReport(isCompleted: false);
     _setState(
       PomodoroTimerState.initial(task: _state.task),
     );
@@ -110,11 +113,11 @@ final class PomodoroTimer {
     _timer.start();
   }
 
-  void _onTick(_) async {
+  void _onTick(_) {
     _setState(
-      _state.copyWith(elapsedTime: _timer.elapsedTime),
+      _state.copyWith(elapsedTime: state.elapsedTime + _timerTickDuration),
     );
-    if (_timer.elapsedTime < _state.currentMaxDuration) return;
+    if (_state.elapsedTime < _state.currentMaxDuration) return;
 
     if (_state.pomodoroStatus.isLongBreakTime) {
       return _onTaskFinished();
@@ -133,18 +136,25 @@ final class PomodoroTimer {
       if (_state.task.longBreakDuration == Duration.zero) return _onTaskFinished();
 
       _setState(
-        _state.copyWith(pomodoroStatus: PomodoroStatus.longBreak),
+        _state.copyWith(
+          pomodoroStatus: PomodoroStatus.longBreak,
+          elapsedTime: Duration.zero,
+        ),
       );
     } else if (_state.pomodoroStatus.isShortBreakTime) {
       _setState(
         _state.copyWith(
-          pomodoroStatus: PomodoroStatus.longBreak,
+          pomodoroStatus: PomodoroStatus.work,
           pomodoroRound: _state.pomodoroRound + 1,
+          elapsedTime: Duration.zero,
         ),
       );
     } else {
       _setState(
-        _state.copyWith(pomodoroStatus: PomodoroStatus.shortBreak),
+        _state.copyWith(
+          pomodoroStatus: PomodoroStatus.shortBreak,
+          elapsedTime: Duration.zero,
+        ),
       );
     }
   }
@@ -153,22 +163,24 @@ final class PomodoroTimer {
     return _state.pomodoroRound == _state.task.maxPomodoroRound && _state.pomodoroStatus.isWorkTime;
   }
 
-  void _onTaskFinished() {
-    _saveTaskReport(isCompleted: true);
+  void _onTaskFinished() async {
+    await _soundPlayer.playTone(_state.task.tone);
+    await _saveTaskReport(isCompleted: true);
     _setState(
       PomodoroTimerState.initial(task: _state.task),
     );
-    _soundPlayer.playTone(_state.task.tone);
+    _timer.cancel();
   }
 
   Future<void> _saveTaskReport({required bool isCompleted}) async {
-    // final taskReportage = TaskReportage(
-    //   taskId: _state.task.id!,
-    //   taskTitle: _state.task.title,
-    //   startDate: _startDate,
-    //   endDate: DateTime.now(),
-    //   taskStatus: isCompleted ? TaskStatus.completed : TaskStatus.uncompleted,
-    // );
-    // await _tasksReportageDatabase.add(taskReportage);
+    final taskReportage = TaskReportage(
+      id: IdGenerator.generate(),
+      taskId: _state.task.id!,
+      taskTitle: _state.task.title,
+      startDate: _startDate,
+      endDate: DateTime.now(),
+      taskStatus: isCompleted ? TaskStatus.completed : TaskStatus.uncompleted,
+    );
+    await _tasksReportageDatabase.add(taskReportage);
   }
 }

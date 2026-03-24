@@ -47,7 +47,7 @@ class SptimerApp extends StatelessWidget {
     );
   }
 
-  Widget _builder(context, widget) {
+  Widget _builder(BuildContext context,Widget? widget) {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
       child: widget!,

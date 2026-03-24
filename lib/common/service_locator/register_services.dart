@@ -7,7 +7,12 @@ Future<void> _registerServices() async {
   final database = await DatabaseFactory.createSimpleDB();
   locator.registerSingleton(database);
 
-  final pomodoroTimerService = PomodoroTimerService();
+  locator.registerSingleton(AndroidForegroundService());
+
+  final pomodoroTimerService = PomodoroTimerService(
+    database: locator(),
+    fgService: locator(),
+  );
   await pomodoroTimerService.init();
   locator.registerSingleton(pomodoroTimerService);
 }

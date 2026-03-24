@@ -6,12 +6,16 @@ import 'package:sptimer/common/database/database.dart';
 
 final class LocalizationCubit extends Cubit<Locale> {
   static LocalizationCubit create(SimpleDatabase localizationDatabase) {
-    final savedLanguageCode = localizationDatabase.get(_localeKey);
+    final savedLanguageCode = localizationDatabase.get(localeKey);
 
     final locale = switch (savedLanguageCode) {
       String() => Locale(savedLanguageCode),
       _ => _getLanguageBasedOnSystem(),
     };
+
+    if (savedLanguageCode == null) {
+      localizationDatabase.save(localeKey, locale.languageCode);
+    }
 
     return LocalizationCubit._(locale, localizationDatabase);
   }
@@ -23,7 +27,7 @@ final class LocalizationCubit extends Cubit<Locale> {
 
   final SimpleDatabase _localizationDatabase;
 
-  static const _localeKey = 'locale';
+  static const localeKey = 'locale';
 
   void toggle() {
     if (state.isEnglish) {
@@ -39,7 +43,7 @@ final class LocalizationCubit extends Cubit<Locale> {
   }
 
   Future<void> _saveLocale() async {
-    await _localizationDatabase.save(_localeKey, state.languageCode);
+    await _localizationDatabase.save(localeKey, state.languageCode);
   }
 
   static Locale _getLanguageBasedOnSystem() {

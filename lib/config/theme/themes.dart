@@ -37,7 +37,7 @@ ThemeData createLightTheme(String fontFamily) {
       onBackground: Colors.black54,
       onSurface: Colors.black,
       surface: AppColors.white.shade300,
-      surfaceBright: AppColors.white[50],
+      surfaceBright: AppColors.white[100],
       inverseSurface: AppColors.white.shade50,
       surfaceVariant: AppColors.white.shade600,
       secondary: AppColors.lightGreen,

@@ -250,4 +250,29 @@ class AppLocalizationsFa extends AppLocalizations {
   String get afternoonSuffix => 'ب ظ';
   @override
   String get morningSuffix => 'ق ظ';
+
+
+    @override
+  String get finish => "اتمام";
+  
+  @override
+  String get pause => "توقف";
+  
+  @override
+  String get restart => "شروع دوباره";
+  
+  @override
+  String get start => "شروع";
+  
+  @override
+  String get workNotificationTitle => "متمرکز باقی بمانید";
+  
+  @override
+  String get shortBreakNotificationTitle => "یک استراحت کوتاه داشته باشید";
+  
+  @override
+  String get longBreakNotificationTitle => "یک استراحت طولانی داشته باشید";
+  
+  @override
+  String get remainingDuration => "زمان باقی مانده";
 }

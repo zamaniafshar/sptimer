@@ -57,31 +57,34 @@ class _PomodoroTimerScreenState extends State<PomodoroTimerScreen> {
   Widget build(BuildContext context) {
     final theme = context.theme;
 
-    return Scaffold(
-      body: BlocBuilder<PomodoroTimerCubit, PomodoroTimerState>(
-        builder: (context, state) {
-          return AnimatedContainer(
-            duration: const Duration(seconds: 1),
-            padding: EdgeInsetsDirectional.fromSTEB(10.w, 10.h, 10.w, 20.h),
-            height: ScreenUtil().screenHeight,
-            width: ScreenUtil().screenWidth,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.topCenter,
-                end: AlignmentDirectional.bottomCenter,
-                colors: [
-                  !state.timerStatus.isFinished ? theme.cardColor : theme.colorScheme.surface,
-                  theme.scaffoldBackgroundColor,
-                ],
-                stops: const [
-                  0.1,
-                  0.7,
-                ],
+    return PopScope(
+      canPop: context.select((PomodoroTimerCubit cubit) => cubit.state.timerStatus.isFinished),
+      child: Scaffold(
+        body: BlocBuilder<PomodoroTimerCubit, PomodoroTimerState>(
+          builder: (context, state) {
+            return AnimatedContainer(
+              duration: const Duration(seconds: 1),
+              padding: EdgeInsetsDirectional.fromSTEB(10.w, 10.h, 10.w, 20.h),
+              height: ScreenUtil().screenHeight,
+              width: ScreenUtil().screenWidth,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: AlignmentDirectional.topCenter,
+                  end: AlignmentDirectional.bottomCenter,
+                  colors: [
+                    !state.timerStatus.isFinished ? theme.cardColor : theme.colorScheme.surface,
+                    theme.scaffoldBackgroundColor,
+                  ],
+                  stops: const [
+                    0.1,
+                    0.7,
+                  ],
+                ),
               ),
-            ),
-            child: const _Body(),
-          );
-        },
+              child: const _Body(),
+            );
+          },
+        ),
       ),
     );
   }

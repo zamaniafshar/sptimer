@@ -53,7 +53,7 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
 
     final buttonText = state.isEditing ? localization.editTaskTitle : localization.addTask;
 
-    return Scaffold(
+    return Scaffold(resizeToAvoidBottomInset: false,
       appBar: AppBar(
         centerTitle: true,
         leading: AppBackButton(),

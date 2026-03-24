@@ -20,7 +20,9 @@ class TasksReportageListView extends StatefulWidget {
 
 class _TasksReportageListViewState extends State<TasksReportageListView> {
   bool _checkIsDateChanged(List<TaskReportage> reportages, int index) {
-    if (index <= 0) return true;
+    if (index <= 0) return false;
+    if (index == reportages.length) return false;
+
     return !reportages[index].startDate.isInSameDay(reportages[index - 1].startDate);
   }
 
@@ -61,8 +63,9 @@ class _TasksReportageListViewState extends State<TasksReportageListView> {
               task: task,
               height: 110.h,
             );
+            final isLast = index == reportages.length - 1;
 
-            if (_checkIsDateChanged(reportages, index + 1)) {
+            if (!isLast && _checkIsDateChanged(reportages, index + 1)) {
               widget = Column(
                 children: [
                   widget,
@@ -77,7 +80,6 @@ class _TasksReportageListViewState extends State<TasksReportageListView> {
               );
             }
 
-            final isLast = index == reportages.length - 1;
             if (state.isLoadingMore && isLast) {
               widget = Column(
                 children: [
