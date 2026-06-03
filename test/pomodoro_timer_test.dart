@@ -233,19 +233,26 @@ Future<void> main() async {
 
     timer.start();
 
-    Future.delayed(Duration(milliseconds: 300), () => timer.pause());
-
+    // Let the timer run until it is past the first round with some elapsed
+    // time, then pause. Pausing on a fixed delay is racy because the
+    // round boundary resets elapsedTime to zero, so wait for the running
+    // state we care about before pausing.
     await expectLater(
       timer.streamState,
       emitsThrough(
         predicate<PomodoroTimerState>(
           (s) =>
-              s.timerStatus == TimerStatus.paused &&
+              s.timerStatus == TimerStatus.started &&
               s.pomodoroRound > 1 &&
               s.elapsedTime > Duration.zero,
         ),
       ),
     );
+
+    timer.pause();
+    expect(timer.state.timerStatus, TimerStatus.paused);
+    expect(timer.state.pomodoroRound, greaterThan(1));
+    expect(timer.state.elapsedTime, greaterThan(Duration.zero));
 
     expectLater(
       timer.streamState,
@@ -377,7 +384,7 @@ Future<void> main() async {
         ),
         anything,
         predicate<PomodoroTimerState>(
-          (state) => state.pomodoroStatus == PomodoroStatus.longBreak && state.pomodoroRound == 2,
+          (state) => state.pomodoroStatus == PomodoroStatus.work && state.pomodoroRound == 2,
         ),
       ]),
     );

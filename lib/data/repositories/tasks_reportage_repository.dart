@@ -55,7 +55,7 @@ final class TasksReportageRepository {
       final reportageTask = TaskReportage.fromJson(map);
       if (reportageTask.taskId == task.id) {
         await _database.save(
-          task.id,
+          reportageTask.id,
           reportageTask.copyWith(taskTitle: task.title).toJson(),
         );
       }

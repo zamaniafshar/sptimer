@@ -125,6 +125,11 @@ final class PomodoroTimer {
       _handleTransition();
     }
 
+    // A transition may finish the task (e.g. final round with no long break).
+    // In that case the task-finished tone already played, so don't also emit
+    // a status-change sound for the reset (finished) state.
+    if (!_state.timerStatus.isStarted) return;
+
     _soundPlayer.playPomodoroSound(
       task: _state.task,
       pomodoroStatus: _state.pomodoroStatus,
